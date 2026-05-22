@@ -1,0 +1,36 @@
+-- LocalScript dentro de StarterGui
+
+local ScreenGui = Instance.new("ScreenGui")
+local Frame = Instance.new("Frame")
+local TextButton = Instance.new("TextButton")
+
+ScreenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+
+Frame.Parent = ScreenGui
+Frame.BackgroundColor3 = Color3.fromRGB(30,30,30)
+Frame.Position = UDim2.new(0.1,0,0.1,0)
+Frame.Size = UDim2.new(0,250,0,150)
+
+TextButton.Parent = Frame
+TextButton.Size = UDim2.new(0,200,0,50)
+TextButton.Position = UDim2.new(0.1,0,0.3,0)
+TextButton.Text = "Super Velocidade"
+
+local ativado = false
+
+TextButton.MouseButton1Click:Connect(function()
+	local player = game.Players.LocalPlayer
+	local humanoid = player.Character and player.Character:FindFirstChild("Humanoid")
+
+	if humanoid then
+		if not ativado then
+			humanoid.WalkSpeed = 50
+			TextButton.Text = "Desativar Speed"
+			ativado = true
+		else
+			humanoid.WalkSpeed = 16
+			TextButton.Text = "Super Velocidade"
+			ativado = false
+		end
+	end
+end)
